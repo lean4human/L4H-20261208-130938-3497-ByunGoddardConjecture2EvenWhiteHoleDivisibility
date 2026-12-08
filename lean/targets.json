@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-130938-3497-ByunGoddardConjecture2EvenWhiteHoleDivisibility",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $r,c$ be positive odd integers. Give the $r\\times c$ grid one-based coordinates and join cells sharing an edge. The majority checkerboard color is white. An even white hole $h=(2i,2j)$ satisfies $1\\leq i\\leq (r-1)/2$ and $1\\leq j\\leq (c-1)/2$. Assume $\\neg(r\\equiv 3\\pmod 4\\ \\land\\ c\\equiv 3\\pmod 4)$. The number $a(r,c;h)$ counts near-perfect matchings leaving $h$ unmatched, equivalently perfect matchings of the grid with $h$ deleted.\n\nFor every such rectangle and every such hole, is the count divisible by four?\n$$\n4\\mid a(r,c;h).\n$$",
+          "title": "Byun–Goddard Conjecture 2 on divisibility by four for even white holes in odd rectangles",
+          "value": "The conjecture asks for a stronger divisibility property than the parity classification of punctured rectangular grids in Theorem 4. It concerns every even white vacancy in every positive odd rectangle for which at least one side has length congruent to one modulo four."
+        },
+        "zh": {
+          "statement": "设 $r,c$ 为正奇整数。给 $r\\times c$ 网格采用从 1 开始的坐标，相邻共边格子连边。棋盘着色中多数色称为白色。偶白孔 $h=(2i,2j)$ 满足 $1\\leq i\\leq (r-1)/2$ 和 $1\\leq j\\leq (c-1)/2$。假设 $\\neg(r\\equiv 3\\pmod 4\\ \\land\\ c\\equiv 3\\pmod 4)$。计数 $a(r,c;h)$ 表示恰有 $h$ 未匹配的近完美匹配数，等价于删除 $h$ 后网格的完美匹配数。\n\n对所有满足条件的矩形及其中每一个这样的孔，计数是否都能被 4 整除？\n$$\n4\\mid a(r,c;h).\n$$",
+          "title": "Byun–Goddard 猜想 2：奇尺寸矩形中偶白孔匹配计数的 4 整除性",
+          "value": "该猜想把定理 4 关于删去指定格子后的矩形网格匹配数奇偶性推进到更高的整除性。它覆盖所有至少一条边长模 4 余 1 的正奇尺寸矩形及其中的每一个偶白孔。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Seok Hyun Byun",
+          "Wayne Goddard"
+        ],
+        "locator": "Section 3, Conjecture 2, p. 11 of arXiv:2502.05918v2; definitions on pp. 1 and 7.",
+        "path": "README.md",
+        "prior_credit": "Byun and Goddard give the parity classification in Theorem 4 of the pinned preprint and state Conjecture 2 on p. 11. TrureTuring at 6c7958c1a9364a81a5d84f1ec67bd3484a2915ea, ByunBoardResidue.card_boardMatching_modEq_eight, proves the exact residue modulo eight for every even white hole. Under the original side-length condition the residue is zero, which implies the conjectured divisibility by four. Wang's Theorem 2.2 gives higher divisibility for the central-axis noncentral holes of odd squares, supplying the hypothesis of Byun–Goddard's Theorem 3 and solving their Conjecture 1.",
+        "revision": "b739fdc350c15ec8e31b11e76c2eb4c357d66e5d",
+        "sha256": "c5ea71e07a52341791e4afb844cae932f8f765ac4d49ff5860927660a7c1427e"
+      },
+      "state": "preparing",
+      "target_digest": "d29b4beb34170c707def2d87b7ae8061c093e8d595b24ba8bf28fa9e8e78206b"
+    }
+  }
 }
