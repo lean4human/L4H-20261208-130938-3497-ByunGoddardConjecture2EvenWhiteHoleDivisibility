@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $r,c$ be positive odd integers.",
+      "id": "odd-rectangles",
+      "lean_fragment": "abbrev byunBoardCell (p q : ℕ) := Fin (2 * p + 1) × Fin (2 * q + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An even white hole $h=(2i,2j)$ satisfies $1\\leq i\\leq (r-1)/2$ and $1\\leq j\\leq (c-1)/2$.",
+      "id": "even-white-holes",
+      "lean_fragment": "def byunEvenHole {p q : ℕ} (z : Fin p × Fin q) : byunBoardCell p q :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The number $a(r,c;h)$ counts near-perfect matchings leaving $h$ unmatched, equivalently perfect matchings of the grid with $h$ deleted.",
+      "id": "fixed-hole-count",
+      "lean_fragment": "Nat.card {M : (byunPuncturedGrid z).Subgraph // M.IsPerfectMatching}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume $\\neg(r\\equiv 3\\pmod 4\\ \\land\\ c\\equiv 3\\pmod 4)$.",
+      "id": "side-exception",
+      "lean_fragment": "¬ ((2 * p + 1) % 4 = 3 ∧ (2 * q + 1) % 4 = 3) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "4\\mid a(r,c;h).",
+      "id": "divisibility-by-four",
+      "lean_fragment": "4 ∣ byunMatchingCount z",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b739fdc350c15ec8e31b11e76c2eb4c357d66e5d",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition formalizes the positive odd side lengths, the majority-color holes with even one-based coordinates, the count of matchings leaving one such hole unmatched, and the two-side exception to divisibility by four.",
+      "credit": "Seok Hyun Byun and Wayne Goddard state the conjecture in arXiv:2502.05918, already in v1 of 9 February 2025 and retained in §3, p. 11 of v2 dated 3 June 2025. TrureTuring commit 6c7958c1a9364a81a5d84f1ec67bd3484a2915ea registers its later formal solution as ByunBoardResidue.card_boardMatching_modEq_eight. Qihang Wang's 2026 fixed-hole theorem supplies the hypothesis that settles the separate Conjecture 1.",
+      "motivation": "Byun and Goddard's Theorem 4 classifies the parity of fixed-hole matching counts in odd rectangles. Conjecture 2 asks for a second factor of two uniformly over even white holes on the specified rectangles.",
+      "statement": "Let $r,c$ be positive odd integers. Give the $r\\times c$ grid one-based coordinates and join cells sharing an edge. The majority checkerboard color is white. An even white hole $h=(2i,2j)$ satisfies $1\\leq i\\leq (r-1)/2$ and $1\\leq j\\leq (c-1)/2$. Assume $\\neg(r\\equiv 3\\pmod 4\\ \\land\\ c\\equiv 3\\pmod 4)$. The number $a(r,c;h)$ counts near-perfect matchings leaving $h$ unmatched, equivalently perfect matchings of the grid with $h$ deleted.\n\nFor every such rectangle and every such hole, is the count divisible by four?\n$$\n4\\mid a(r,c;h).\n$$",
+      "title": "Byun–Goddard Conjecture 2 on divisibility by four for even white holes in odd rectangles"
+    },
+    "zh": {
+      "contribution": "冻结命题以奇数参数化矩形边长，用一基坐标均为偶数的多数色格子表示偶白孔，并以删去该孔后的完美匹配数表达原猜想的 4 整除性。",
+      "credit": "Seok Hyun Byun 与 Wayne Goddard 在 2025 年 2 月 9 日的 arXiv:2502.05918v1 已提出此猜想，2025 年 6 月 3 日的 v2 第 3 节第 11 页保留此命题。TrureTuring 在固定提交 6c7958c1a9364a81a5d84f1ec67bd3484a2915ea 登记了后续 Lean 解答。Qihang Wang 的 2026 年定理提供了推出同篇猜想 1 的固定孔整除性。",
+      "motivation": "原论文定理 4 刻画了奇尺寸矩形中固定孔匹配数的奇偶性。猜想 2 进一步询问指定边长范围内每个偶白孔的计数是否都多一个因子 2。",
+      "statement": "设 $r,c$ 为正奇整数。给 $r\\times c$ 网格采用从 1 开始的坐标，相邻共边格子连边。棋盘着色中多数色称为白色。偶白孔 $h=(2i,2j)$ 满足 $1\\leq i\\leq (r-1)/2$ 和 $1\\leq j\\leq (c-1)/2$。假设 $\\neg(r\\equiv 3\\pmod 4\\ \\land\\ c\\equiv 3\\pmod 4)$。计数 $a(r,c;h)$ 表示恰有 $h$ 未匹配的近完美匹配数，等价于删除 $h$ 后网格的完美匹配数。\n\n对所有满足条件的矩形及其中每一个这样的孔，计数是否都能被 4 整除？\n$$\n4\\mid a(r,c;h).\n$$",
+      "title": "Byun–Goddard 猜想 2：奇尺寸矩形中偶白孔匹配计数的 4 整除性"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-130938-3497-ByunGoddardConjecture2EvenWhiteHoleDivisibility",
+  "review_scope": {
+    "boundary_cases": "A side of length one makes the hole type empty. All even white holes are interior. The both-three residue class can contain holes with divisible and indivisible counts.",
+    "correspondence": {
+      "conclusion": "The number of near-perfect matchings leaving the chosen hole alone unmatched is divisible by four.",
+      "correspondence": "Use r=2p+1 and c=2q+1, and set z=(i−1,j−1) for the hole (2i,2j). The board and adjacency are recovered by shifting both coordinates by one. Deleting the hole gives the same edge sets and a bijection between the matchings counted by Lean and those defined in the source.",
+      "definitions": "Cells that share a side are adjacent. The majority color has equal one-based coordinate parities, and its even cells have both coordinates even. The fixed-hole count is the finite cardinality of the perfect matching subgraphs after deleting that cell.",
+      "hypotheses": "Both dimensions are positive odd, the hole is an even white cell, and the dimensions are not simultaneously 3 modulo 4.",
+      "reviewer": "site-review-ZbbcBc7tE7E-V8j00D3SHVt3jLcmC8JncMSVTvohjQ0",
+      "scope": "The verified statement covers the entirety of Conjecture 2's universal divisibility assertion. The paper presents the modulo-4 constancy of odd white holes separately, and Conjecture 1 asks about the total count on squares. The later residue theorem also classifies the potentially exceptional boards and holes.",
+      "source_statement": "Byun and Goddard, A Note on One-Hole Domino Tilings of Squares and Rectangles, arXiv:2502.05918v2, §3 Conjecture 2 on p. 11, with the near-perfect matching definition on p. 1 and the rectangular hole and checkerboard definitions on pp. 6–7."
+    },
+    "dependencies": "The target uses Mathlib's simple graph perfect matchings and natural cardinality. The later formal proof uses the pinned BoardResidue congruence. Outside the excluded class gcd(p+1,q+1) cannot equal two, so that congruence gives residue zero modulo eight.",
+    "domains": "The natural parameters cover all positive odd boards. Fin p × Fin q represents exactly the even white holes. The graph is the induced side-adjacency graph on the surviving cells.",
+    "nonvacuity": "The 3 by 5 board with hole (2,2) is eligible and has eight near-perfect matchings leaving that hole unmatched.",
+    "preparer": "site-publication-b739fdc350c15ec8e31b11e76c2eb4c357d66e5d",
+    "reviewer": "site-review-ZbbcBc7tE7E-V8j00D3SHVt3jLcmC8JncMSVTvohjQ0",
+    "source_sha256": "c5ea71e07a52341791e4afb844cae932f8f765ac4d49ff5860927660a7c1427e",
+    "target_digest": "d29b4beb34170c707def2d87b7ae8061c093e8d595b24ba8bf28fa9e8e78206b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Seok Hyun Byun",
+      "Wayne Goddard"
+    ],
+    "locator": "Section 3, Conjecture 2, p. 11 of arXiv:2502.05918v2; definitions on pp. 1 and 7.",
+    "path": "README.md",
+    "prior_credit": "Byun and Goddard give the parity classification in Theorem 4 of the pinned preprint and state Conjecture 2 on p. 11. TrureTuring at 6c7958c1a9364a81a5d84f1ec67bd3484a2915ea, ByunBoardResidue.card_boardMatching_modEq_eight, proves the exact residue modulo eight for every even white hole. Under the original side-length condition the residue is zero, which implies the conjectured divisibility by four. Wang's Theorem 2.2 gives higher divisibility for the central-axis noncentral holes of odd squares, supplying the hypothesis of Byun–Goddard's Theorem 3 and solving their Conjecture 1.",
+    "revision": "b739fdc350c15ec8e31b11e76c2eb4c357d66e5d",
+    "sha256": "c5ea71e07a52341791e4afb844cae932f8f765ac4d49ff5860927660a7c1427e"
+  },
+  "source_digest": "c5ea71e07a52341791e4afb844cae932f8f765ac4d49ff5860927660a7c1427e",
+  "sources": {
+    "README.md": {
+      "sha256": "c5ea71e07a52341791e4afb844cae932f8f765ac4d49ff5860927660a7c1427e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Matching\nimport Mathlib.SetTheory.Cardinal.Finite\n\n/-- Zero-based cells of the positive odd rectangle of size (2p+1) × (2q+1). -/\nabbrev byunBoardCell (p q : ℕ) := Fin (2 * p + 1) × Fin (2 * q + 1)\n\n/-- For z : Fin p × Fin q, the corresponding one-based hole coordinates\nare (2(z.1.val+1), 2(z.2.val+1)), both even. -/\ndef byunEvenHole {p q : ℕ} (z : Fin p × Fin q) : byunBoardCell p q :=\n  (⟨2 * z.1.val + 1, by have := z.1.isLt; omega⟩,\n   ⟨2 * z.2.val + 1, by have := z.2.isLt; omega⟩)\n\n/-- The cells left after deleting the specified even white hole. -/\nabbrev byunLiveCell {p q : ℕ} (z : Fin p × Fin q) :=\n  {v : byunBoardCell p q // v ≠ byunEvenHole z}\n\n/-- Edges join cells sharing a side in the punctured rectangle. -/\ndef byunPuncturedGrid {p q : ℕ} (z : Fin p × Fin q) :\n    SimpleGraph (byunLiveCell z) where\n  Adj a b :=\n    (a.val.1.val = b.val.1.val ∧\n      (a.val.2.val + 1 = b.val.2.val ∨ b.val.2.val + 1 = a.val.2.val)) ∨\n    (a.val.2.val = b.val.2.val ∧\n      (a.val.1.val + 1 = b.val.1.val ∨ b.val.1.val + 1 = a.val.1.val))\n  symm.symm := by\n    intro a b h\n    rcases h with ⟨h, h'⟩ | ⟨h, h'⟩\n    · exact Or.inl ⟨h.symm, h'.symm⟩\n    · exact Or.inr ⟨h.symm, h'.symm⟩\n  loopless.irrefl := by\n    intro a\n    simp\n\n/-- Near-perfect matchings leaving the given cell unmatched are perfect\nmatching subgraphs of the punctured grid. -/\nnoncomputable def byunMatchingCount {p q : ℕ} (z : Fin p × Fin q) : ℕ :=\n  Nat.card {M : (byunPuncturedGrid z).Subgraph // M.IsPerfectMatching}\n\n/-- Byun–Goddard, arXiv:2502.05918v2, §3, Conjecture 2, p. 11. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p q : ℕ) (z : Fin p × Fin q),\n    ¬ ((2 * p + 1) % 4 = 3 ∧ (2 * q + 1) % 4 = 3) →\n    4 ∣ byunMatchingCount z\n",
+    "state": "preparing",
+    "target_digest": "d29b4beb34170c707def2d87b7ae8061c093e8d595b24ba8bf28fa9e8e78206b"
+  },
+  "target_id": "proposition"
+}
