@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A side of length one is allowed and has no even white hole.",
+      "clause": "odd-rectangles",
+      "conclusion": "The divisibility statement ranges over rectangles of all eligible sizes.",
+      "definitions": "The two Fin coordinates index exactly the cells of the board, shifted down by one from the paper's coordinates.",
+      "dependencies": "Section 3, p. 7 of arXiv:2502.05918v2 sets the dimensions to be odd and gives the grid coordinates.",
+      "hypotheses": "Every dimension is positive odd and every pair of positive odd dimensions arises uniquely.",
+      "nonvacuity": "The dimensions 3 and 5 occur at p = 1 and q = 2 and satisfy the side restriction.",
+      "quantifiers": "The target quantifies all p and q in ℕ independently.",
+      "scope_and_credit": "Byun and Goddard's Conjecture 2 concerns rectangles. Their Conjecture 1 concerns the total count on squares.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The domain is empty if p or q is zero. Any boundary white hole has odd coordinates.",
+      "clause": "even-white-holes",
+      "conclusion": "Every even white hole enters the quantified divisibility claim.",
+      "definitions": "The majority color consists of cells whose row and column have the same parity. Converting the Lean coordinates back to one-based gives (2(z.1.val+1), 2(z.2.val+1)).",
+      "dependencies": "The majority checkerboard color and odd or even white vertices are defined in §3, p. 7. The inverse coordinate map was also checked in Lean.",
+      "hypotheses": "The bounds exactly match 1 ≤ i ≤ p and 1 ≤ j ≤ q. The inverse is z=(i−1,j−1).",
+      "nonvacuity": "Both holes (2,2) and (2,4) on the 3 by 5 board are included.",
+      "quantifiers": "For each p and q the target quantifies every z in Fin p × Fin q.",
+      "scope_and_credit": "Even white refers to the parity of either coordinate in the original board, independently of the parity of the face index in the later residue formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the punctured graph has no perfect matching its count is zero.",
+      "clause": "fixed-hole-count",
+      "conclusion": "Restricting the matching to surviving vertices and restoring the unmatched hole are inverse operations. Nat.card counts the matching subgraphs of a finite graph.",
+      "definitions": "byunLiveCell excludes the hole. byunPuncturedGrid joins equal-row cells with neighboring columns or equal-column cells with neighboring rows. An IsPerfectMatching subgraph covers each surviving vertex exactly once.",
+      "dependencies": "The paper gives the near-perfect matching definition on p. 1 and its fixed-hole interpretation on p. 3. Mathlib supplies the perfect-matching predicate.",
+      "hypotheses": "A near-perfect matching of the whole grid leaves exactly the prescribed hole unmatched.",
+      "nonvacuity": "Direct enumeration gives eight matchings for (2,2) on the 3 by 5 board.",
+      "quantifiers": "The count is taken separately for each fixed hole z.",
+      "scope_and_credit": "The count uses unweighted matchings of a fixed punctured grid. The total count summed over holes is the subject of the separately stated Theorem 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The both-three class is outside the implication's premise. In that class the 3 by 3 center has count two and the 3 by 7 board has even white holes with counts 30 and 32.",
+      "clause": "side-exception",
+      "conclusion": "The conclusion is required on all boards satisfying the side condition.",
+      "definitions": "Natural remainder modulo 4 computes the congruence classes of the positive side lengths.",
+      "dependencies": "Conjecture 2 on p. 11 says 'Except sometimes when r and c are both congruent to 3 modulo 4'.",
+      "hypotheses": "The negation excludes the conjunction of the two remainder-three conditions. For odd lengths this is equivalent to at least one remainder being one.",
+      "nonvacuity": "The mixed residues of 3 and 5 satisfy the premise.",
+      "quantifiers": "The condition applies to each board and every quantified even white hole on that board.",
+      "scope_and_credit": "The original assertion guarantees divisibility outside the named class. TrureTuring subsequently identifies the exceptional holes inside that class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero count satisfies the divisibility.",
+      "clause": "divisibility-by-four",
+      "conclusion": "The frozen target states the affirmative form of the conjecture.",
+      "definitions": "Natural divisibility means that the count equals four times a natural number.",
+      "dependencies": "Section 3, p. 11 asks for a multiple of four. Theorem 4 and Lemma 7(a) give the original parity baseline.",
+      "hypotheses": "The same fixed-hole count and side restriction appear in the conclusion.",
+      "nonvacuity": "The eligible 3 by 5 example has count eight.",
+      "quantifiers": "For every p, q and z satisfying the board premise, the target asks for the same divisibility.",
+      "scope_and_credit": "Byun and Goddard proposed the conjecture in 2025. TrureTuring's fixed BoardResidue theorem proves a stronger congruence modulo eight and implies this divisibility.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c21e39fbce1e5d932a933e373a752c52e412e5a31d7a7a15daa718c11305a031",
+  "repository": "lean4human/L4H-20261208-130938-3497-ByunGoddardConjecture2EvenWhiteHoleDivisibility",
+  "reviewer_operation": "site-review-ZbbcBc7tE7E-V8j00D3SHVt3jLcmC8JncMSVTvohjQ0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English manuscript and both published translations agree with the universal assertion in arXiv:2502.05918v2, §3, Conjecture 2. Lean preserves the domain through the bijective parametrizations of positive odd lengths and even white holes, preserves the finite unweighted fixed-hole count through an induced graph and a perfect-matching subtype, and uses exactly the stated exceptional conjunction as the premise's negation. The resulting conclusion is divisibility by four with the same count. The potentially exceptional class is supported by the independent 3 by 3 example. Theorem 4 is the parity baseline. The modulo-4 statement for odd white holes and Conjecture 1 are separate claims.",
+  "source_digest": "c5ea71e07a52341791e4afb844cae932f8f765ac4d49ff5860927660a7c1427e",
+  "target_id": "proposition"
+}
