@@ -24,6 +24,30 @@
           "value": "该猜想把定理 4 关于删去指定格子后的矩形网格匹配数奇偶性推进到更高的整除性。它覆盖所有至少一条边长模 4 余 1 的正奇尺寸矩形及其中的每一个偶白孔。"
         }
       },
+      "review": {
+        "boundary_cases": "A side of length one makes the hole type empty. All even white holes are interior. The both-three residue class can contain holes with divisible and indivisible counts.",
+        "correspondence": {
+          "conclusion": "The number of near-perfect matchings leaving the chosen hole alone unmatched is divisible by four.",
+          "correspondence": "Use r=2p+1 and c=2q+1, and set z=(i−1,j−1) for the hole (2i,2j). The board and adjacency are recovered by shifting both coordinates by one. Deleting the hole gives the same edge sets and a bijection between the matchings counted by Lean and those defined in the source.",
+          "definitions": "Cells that share a side are adjacent. The majority color has equal one-based coordinate parities, and its even cells have both coordinates even. The fixed-hole count is the finite cardinality of the perfect matching subgraphs after deleting that cell.",
+          "hypotheses": "Both dimensions are positive odd, the hole is an even white cell, and the dimensions are not simultaneously 3 modulo 4.",
+          "reviewer": "site-review-ZbbcBc7tE7E-V8j00D3SHVt3jLcmC8JncMSVTvohjQ0",
+          "scope": "The verified statement covers the entirety of Conjecture 2's universal divisibility assertion. The paper presents the modulo-4 constancy of odd white holes separately, and Conjecture 1 asks about the total count on squares. The later residue theorem also classifies the potentially exceptional boards and holes.",
+          "source_statement": "Byun and Goddard, A Note on One-Hole Domino Tilings of Squares and Rectangles, arXiv:2502.05918v2, §3 Conjecture 2 on p. 11, with the near-perfect matching definition on p. 1 and the rectangular hole and checkerboard definitions on pp. 6–7."
+        },
+        "dependencies": "The target uses Mathlib's simple graph perfect matchings and natural cardinality. The later formal proof uses the pinned BoardResidue congruence. Outside the excluded class gcd(p+1,q+1) cannot equal two, so that congruence gives residue zero modulo eight.",
+        "domains": "The natural parameters cover all positive odd boards. Fin p × Fin q represents exactly the even white holes. The graph is the induced side-adjacency graph on the surviving cells.",
+        "evidence": {
+          "audit_sha256": "394fb81bfd5009bef3ee873333ebe9505f3f82a52c6e0cc6f44ea9dd21c2a1cf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c21e39fbce1e5d932a933e373a752c52e412e5a31d7a7a15daa718c11305a031"
+        },
+        "nonvacuity": "The 3 by 5 board with hole (2,2) is eligible and has eight near-perfect matchings leaving that hole unmatched.",
+        "preparer": "site-publication-b739fdc350c15ec8e31b11e76c2eb4c357d66e5d",
+        "reviewer": "site-review-ZbbcBc7tE7E-V8j00D3SHVt3jLcmC8JncMSVTvohjQ0",
+        "source_sha256": "c5ea71e07a52341791e4afb844cae932f8f765ac4d49ff5860927660a7c1427e",
+        "target_digest": "d29b4beb34170c707def2d87b7ae8061c093e8d595b24ba8bf28fa9e8e78206b"
+      },
       "source": {
         "authors": [
           "Seok Hyun Byun",
@@ -35,7 +59,7 @@
         "revision": "b739fdc350c15ec8e31b11e76c2eb4c357d66e5d",
         "sha256": "c5ea71e07a52341791e4afb844cae932f8f765ac4d49ff5860927660a7c1427e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d29b4beb34170c707def2d87b7ae8061c093e8d595b24ba8bf28fa9e8e78206b"
     }
   }
